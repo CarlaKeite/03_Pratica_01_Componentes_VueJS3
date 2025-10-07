@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Componente Básico Vue</title>
+  <script src="https://unpkg.com/vue@3"></script>
+  <style>
+    .mensagem {
+      background-color: #f0f0f0;
+      border: 2px solid #ccc;
+      padding: 16px;
+      text-align: center;
+      border-radius: 8px;
+      color: #333;
+      width: 300px;
+      margin: 50px auto;
+    }
+  </style>
+</head>
+<body>
+  <div id="app">
+    <mensagem-component></mensagem-component>
+  </div>
+
+  <script>
+    const MensagemComponent = {
+      template: `
+        <div class="mensagem">
+          <h2>{{ titulo }}</h2>
+        </div>
+      `,
+      data() {
+        return {
+          titulo: 'Olá, este é meu primeiro componente Vue!'
+        };
+      }
+    };
+
+    const app = Vue.createApp({});
+    app.component('mensagem-component', MensagemComponent);
+    app.mount('#app');
+  </script>
+</body>
+</html>
